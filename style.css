@@ -1,0 +1,45 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap');
+:root { --bg: #0a0a0a; --card: #151515; --neon: #b7ff00; --text: #fff; --border: #333; }
+body { background: var(--bg); color: var(--text); font-family: 'Space Grotesk', sans-serif; margin: 0; overflow-x: hidden; height: 100vh; }
+
+.glass-nav { display: flex; justify-content: space-between; padding: 20px 5%; position: fixed; top: 0; width: 100%; z-index: 100; box-sizing: border-box; }
+.logo { font-weight: 700; }
+.logo span { color: var(--neon); font-size: 10px; border: 1px solid; padding: 2px 4px; border-radius: 4px; margin-left: 5px; }
+.badge { background: #1a1a1a; font-size: 10px; padding: 5px 12px; border-radius: 20px; border: 1px solid var(--border); }
+
+.page { position: fixed; top: 0; left: 0; width: 100%; height: 100%; display: none; flex-direction: column; align-items: center; justify-content: center; background: var(--bg); padding: 20px; box-sizing: border-box; }
+.active-page { display: flex; }
+
+.gradient-text { font-size: clamp(2.5rem, 8vw, 4rem); line-height: 0.9; margin-bottom: 10px; text-align: center; }
+.gradient-text span { color: var(--neon); }
+.btn-main { background: var(--neon); border: none; padding: 18px 36px; font-weight: 700; cursor: pointer; transform: skew(-5deg); transition: 0.2s; font-family: inherit; }
+
+/* History Styles */
+.history-section { margin-top: 30px; width: 100%; max-width: 400px; }
+.history-grid { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+.history-item { background: var(--card); padding: 12px; border-radius: 12px; border: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+.history-item span { font-size: 11px; color: var(--neon); }
+.clear-link { background: none; border: none; color: #555; font-size: 10px; cursor: pointer; margin-top: 10px; width: 100%; text-decoration: underline; }
+
+/* Scanner */
+.viewfinder-wrapper { width: 100%; max-width: 400px; height: 350px; background: #000; border-radius: 24px; position: relative; overflow: hidden; border: 1px solid var(--border); }
+.scan-line { position: absolute; width: 100%; height: 2px; background: var(--neon); box-shadow: 0 0 15px var(--neon); animation: scan 2s linear infinite; z-index: 10; }
+@keyframes scan { from { top: 0; } to { top: 100%; } }
+#webcam, #static-preview { width: 100%; height: 100%; object-fit: cover; }
+#loading-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; color: var(--neon); font-size: 12px; font-weight: 700; z-index: 20; }
+
+.bento-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; width: 100%; max-width: 400px; }
+.bento-btn { background: var(--card); border: 1px solid var(--border); color: #fff; padding: 15px; border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 12px; }
+.bento-btn.primary { background: var(--neon); color: #000; border: none; }
+.hidden { display: none !important; }
+
+/* Results */
+.result-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; max-width: 450px; }
+.grid-item { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 15px; }
+.photo-box { grid-column: span 2; height: 160px; padding: 0; overflow: hidden; }
+.photo-box img { width: 100%; height: 100%; object-fit: cover; }
+.label { font-size: 8px; color: var(--neon); letter-spacing: 1.5px; margin-bottom: 5px; display: block; }
+.info-box h2 { font-size: 1rem; margin: 0; }
+.protocol-box { grid-column: span 2; }
+.protocol-box p { font-size: 0.9rem; line-height: 1.4; color: #ccc; margin: 0; }
+.full-width { grid-column: span 2; margin-top: 10px; }

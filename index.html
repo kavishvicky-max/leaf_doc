@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeafDoc PRO // Expert AI</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.20.0"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow-models/mobilenet@2.1.1"></script>
+</head>
+<body>
+    <nav class="glass-nav">
+        <div class="logo">LEAF.DOC<span>PRO</span></div>
+        <div id="ai-indicator" class="badge">INITIALIZING...</div>
+    </nav>
+
+    <section id="hero-page" class="page active-page">
+        <div class="hero-main">
+            <h1 class="gradient-text">Precision <br><span>Botanist.</span></h1>
+            <p>Advanced species identification & disease recovery.</p>
+            <button class="btn-main" onclick="navigateTo('upload-page')">START SCAN —></button>
+            
+            <div id="history-container" class="history-section">
+                <span class="label">RECENT DIAGNOSES</span>
+                <div id="history-list" class="history-grid"></div>
+                <button onclick="clearHistory()" class="clear-link">Clear Records</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="upload-page" class="page">
+        <div class="scanner-container">
+            <div class="viewfinder-wrapper">
+                <div class="scan-line"></div>
+                <video id="webcam" autoplay playsinline class="hidden"></video>
+                <canvas id="canvas" class="hidden"></canvas>
+                <img id="static-preview" src="" class="hidden">
+                <div id="placeholder">ALIGN SPECIMEN</div>
+                <div id="loading-overlay" class="hidden">ANALYZING BIOMETRICS...</div>
+            </div>
+            <div class="bento-controls">
+                <button class="bento-btn primary" id="start-camera-btn" onclick="startCamera()">CAMERA</button>
+                <button class="bento-btn accent hidden" id="capture-btn" onclick="capturePhoto()">CAPTURE</button>
+                <label class="bento-btn secondary">UPLOAD<input type="file" id="file-input" accept="image/*" onchange="handleFileUpload(event)"></label>
+                <button class="bento-btn back" onclick="navigateTo('hero-page')">EXIT</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="result-page" class="page">
+        <div class="result-grid">
+            <div class="grid-item photo-box"><img id="final-image" src=""></div>
+            <div class="grid-item info-box"><span class="label">SPECIES</span><h2 id="species-text">---</h2></div>
+            <div class="grid-item info-box"><span class="label">CONDITION</span><h2 id="condition-text">---</h2></div>
+            <div class="grid-item protocol-box"><span class="label">EXPERT RECOVERY PROTOCOL</span><p id="protocol-text">---</p></div>
+            <button class="btn-main full-width" onclick="navigateTo('upload-page')">NEW SCAN</button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
